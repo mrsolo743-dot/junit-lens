@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="com.shop.OrderServiceTest" time="3.21" tests="3" errors="0" skipped="0" failures="1">
+  <testcase name="createsOrder" classname="com.shop.OrderServiceTest" time="1,234.5"/>
+  <testcase name="retriesPayment" classname="com.shop.OrderServiceTest" time="0.8">
+    <flakyFailure message="timeout" type="java.net.SocketTimeoutException">stack</flakyFailure>
+    <flakyFailure message="timeout" type="java.net.SocketTimeoutException">stack</flakyFailure>
+  </testcase>
+  <testcase name="cancels" classname="com.shop.OrderServiceTest" time="0.4">
+    <failure message="expected:&lt;CANCELLED&gt; but was:&lt;NEW&gt;" type="org.opentest4j.AssertionFailedError">stack</failure>
+    <rerunFailure message="expected:&lt;CANCELLED&gt; but was:&lt;NEW&gt;" type="org.opentest4j.AssertionFailedError">stack</rerunFailure>
+  </testcase>
+</testsuite>

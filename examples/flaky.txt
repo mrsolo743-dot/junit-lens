@@ -1,0 +1,21 @@
+junit-lens · история 8 прогонов · тестов: 51
+============================================================
+стабилен: 42  нестабилен: 3  сломан: 0  сломался: 5  починен: 1
+Легенда: P — прошёл, F — упал, R — прошёл после перезапуска, S — пропущен, - — нет в прогоне
+
+Нестабильные тесты (3):
+  0.71  FPPFPFPP  tests.test_search::test_suggestions  (падений 3 из 8)
+        ↳ TimeoutError: suggestions service did not answer in 750ms
+  0.38  PRPPRPPR  tests.test_api::test_rate_limit  (падений 0 из 8)
+  0.29  PPFPPPPP  tests.test_checkout::test_order_email  (падений 1 из 8)
+        ↳ AssertionError: expected 1 email in outbox, got 0 (queue lag 805ms)
+
+Сломались и не чинятся (5):
+  PPPPPFFF  tests.test_cart::test_total_with_tax
+  PPPPPPPF  tests.test_orders::test_list_orders
+  PPPPPPPF  tests.test_orders::test_order_details
+  PPPPPPPF  tests.test_orders::test_cancel_order
+  PPPPPPPF  tests.test_orders::test_refund_partial
+
+Починены (1):
+  FFFPPPPP  tests.test_catalog::test_image_thumbnails

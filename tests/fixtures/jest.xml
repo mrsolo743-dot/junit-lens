@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="3" failures="1" errors="0" time="2.5">
+  <testsuite name="Cart" errors="0" failures="1" skipped="0" timestamp="2026-12-06T10:00:00" time="1.5" tests="2">
+    <testcase classname="Cart adds item" name="Cart adds item" time="0.5"></testcase>
+    <testcase classname="Cart removes item" name="Cart removes item" time="1">
+      <failure>Error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Utils" tests="1" time="1.0">
+    <testcase classname="Utils formats price" name="Utils formats price" time="1.0"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,31 @@
+junit-lens · run-08 · УПАЛО ТЕСТОВ: 5
+============================================================
+Всего: 51  прошло: 44  упало: 1  ошибок: 4  пропущено: 2
+Доля прошедших: 89.8%   Время: 31.60 с
+Прошли только после перезапуска: 1
+  ↻ tests.test_api::test_rate_limit
+
+Причины падений (2):
+  1. [4×] psycopg.OperationalError: OperationalError: could not connect to server at <ip>:<n> after <n> attempts
+       - tests.test_orders::test_list_orders
+       - tests.test_orders::test_order_details
+       - tests.test_orders::test_cancel_order
+       … и ещё 1
+  2. [1×] AssertionError: AssertionError: expected total <n> got <n> (VAT <n>% applied twice)
+       - tests.test_cart::test_total_with_tax
+
+Самые медленные тесты (топ 10):
+      5.39 с  tests.test_orders::test_order_details
+      5.30 с  tests.test_orders::test_list_orders
+      5.13 с  tests.test_orders::test_cancel_order
+      5.01 с  tests.test_orders::test_refund_partial
+      4.67 с  tests.test_search::test_typo_tolerance
+      2.21 с  tests.test_checkout::test_invoice_pdf
+      933 мс  tests.test_api::test_openapi_schema
+      151 мс  tests.test_api::test_rate_limit
+      128 мс  tests.test_checkout::test_payment_success
+      124 мс  tests.test_catalog::test_list_products
+
+Модули с падениями:
+  tests.test_orders: 4 из 6
+  tests.test_cart: 1 из 9

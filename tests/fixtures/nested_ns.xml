@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<ns:testsuites xmlns:ns="urn:example">
+  <ns:testsuite name="outer">
+    <ns:testsuite name="inner" file="spec/inner_spec.rb">
+      <ns:testcase name="works" classname="Inner" time="0.1"/>
+      <ns:testcase name="disabled" classname="Inner" status="skipped"/>
+    </ns:testsuite>
+    <ns:testcase name="top" classname="Outer" time="bad"/>
+  </ns:testsuite>
+</ns:testsuites>

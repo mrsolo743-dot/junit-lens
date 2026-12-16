@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Установка
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          python -m playwright install --with-deps chromium
+      - name: Тесты (с отчётом JUnit XML)
+        run: python -m pytest --junitxml=reports/junit.xml
+      - name: junit-lens анализирует собственные тесты
+        if: always()
+        run: |
+          junit-lens summary reports/junit.xml -f github
+          junit-lens summary reports/junit.xml -f md >> "$GITHUB_STEP_SUMMARY"
+          junit-lens summary reports/junit.xml -f html -o reports/report.html --fail-on none
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-report-${{ matrix.python-version }}
+          path: reports/
